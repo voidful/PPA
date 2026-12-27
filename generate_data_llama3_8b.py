@@ -4,7 +4,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from datasets import load_dataset
 
-from pool import POOL
+from pool import POOL, build_messages, format_prompt
 
 torch.set_default_device("cuda")
 
@@ -20,10 +20,7 @@ terminators = [
 def get_pool_responses(item, max_tokens=2048):
     result_dict = {}
     for i in POOL:
-        messages = [
-            {"role": "system", "content": "You are a helpful assistant."},
-            {"role": "user", "content": f"{i}\n{item['question']}"},
-        ]
+        messages = build_messages(format_prompt(i, item["question"]))
         inputs = tokenizer.apply_chat_template(
             messages,
             add_generation_prompt=True,

@@ -6,7 +6,7 @@ from datasets import load_dataset, load_from_disk
 from vllm import LLM, SamplingParams
 import hashlib
 
-from pool import POOL
+from pool import POOL, build_messages, format_prompt
 
 torch.set_default_device("cuda")
 
@@ -22,10 +22,7 @@ tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code = True)
 sp = SamplingParams(temperature = 0, top_p = 0.01, max_tokens = 2048)
 
 def chatify(x):
-    messages = [
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": x},
-    ]
+    messages = build_messages(x)
     message_with_chat_template = tokenizer.apply_chat_template(
         messages,
         add_generation_prompt=True,
@@ -53,7 +50,7 @@ def get_pool_responses(item, max_tokens=2048):
         return item
     
     with torch.no_grad():
-        ret = llm.generate([chatify(f"{i}\n{item['question']}") for i in POOL], sp)
+        ret = llm.generate([chatify(format_prompt(i, item["question"])) for i in POOL], sp)
     
     result_dict = {i: r.outputs[0].text for i,r in zip(POOL, ret)}
     

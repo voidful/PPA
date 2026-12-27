@@ -30,3 +30,15 @@ POOL2 = ['Let’s think like a detective step by step.',
     'Let’s work this out in a step by step way to be sure we have the right answer.',
     'Let’s work through this problem step-by-step:'
 ]
+
+
+def format_prompt(prompt, question):
+    """Match the exact user content sent by the generation scripts."""
+    return f"{prompt}\n{question}"
+
+
+def build_messages(content):
+    return [
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": content},
+    ]

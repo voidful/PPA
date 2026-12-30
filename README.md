@@ -13,6 +13,8 @@ Both inputs start with the same system message, `You are a helpful assistant.` T
 | 2 | Direct answer | Answer Directly.<br>I have 7 books and get 5 more. How many do I have? |
 | 4 | Decomposition | Break this down.<br>I have 7 books and get 5 more. How many do I have? |
 
+[Generation](generate_data_llama3_8b.py) · [vLLM generation](generate_data_llama3_8b_vllm.py) · [Preview tests](test_preview.py)
+
 ### 中文範例
 
 選 2 號「直接作答」和 4 號「拆解問題」，比較同一題的兩份輸入。保留提示原本的英文，每段提示後換行接上中文題目。
